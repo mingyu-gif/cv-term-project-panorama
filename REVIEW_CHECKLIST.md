@@ -260,7 +260,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
   - 구현: [보고서 원본 report.md](report/report.md) · [PDF 변환 tools/build_report.py](tools/build_report.py)
   - 결과·근거: [report.pdf (8쪽)](report/report.pdf) · [촬영 설정](report/report.md#L10) · [파이프라인 개요](report/report.md#L20) · [실험](report/report.md#L36) · [결과 분석](report/report.md#L192) · [날짜별 실패·수정](report/report.md#L204) · [AI 사용 기록](report/report.md#L216) · [참고문헌](report/report.md#L222)
   - 확인 방법: `python tools/build_report.py` → 쪽수 출력
-  - 메모: 이름·학번이 `[[ ]]`로 비어 있음: [보고서 첫 줄](report/report.md#L3)
+  - 메모: 첫 줄에 이름·학번·저장소 링크 기입: [보고서 첫 줄](report/report.md#L3)
 
 ### 3-b. 날짜별 실패·수정 기록
 - [ ] **✅** · PDF 3쪽, §3 Final report
@@ -336,6 +336,5 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 
 ## 6. 아직 남은 것 (⬜)
 
-- [ ] 보고서의 `[[이름]]`, `[[학번]]` 채우기 → `python tools/build_report.py`
 - [ ] 제출할 보고서 정하기: 저장소의 `report/report.md`는 지금 공유용 내용이고, 이전 제출용 원본은 `report/report_full.md`(컴퓨터에만 있음)
 

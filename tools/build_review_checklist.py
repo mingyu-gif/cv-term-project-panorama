@@ -259,7 +259,7 @@ def build():
          evidence=[F(f"report.pdf ({pages}쪽)", "report/report.pdf"), L("촬영 설정", RP, "## 1. 촬영"), L("파이프라인 개요", RP, "## 2. 방법"), L("실험", RP, "## 3. 실험"),
                    L("결과 분석", RP, "## 4. 분석"), L("날짜별 실패·수정", RP, "## 5. 날짜별 실패와 수정"), L("AI 사용 기록", RP, "## 6. 생성형 AI 사용 기록"), L("참고문헌", RP, "## 참고문헌")],
          check="`python tools/build_report.py` → 쪽수 출력",
-         note="이름·학번이 `[[ ]]`로 비어 있음: " + L("보고서 첫 줄", RP, "[[이름]]"))
+         note="첫 줄에 이름·학번·저장소 링크 기입: " + L("보고서 첫 줄", RP, "github.com/mingyu-gif"))
     item("3-b", "날짜별 실패·수정 기록", 3, "§3 Final report",
          '"a dated log of what failed and what you changed"', "✅",
          evidence=[F("logs/development_log.md (전체)", "logs/development_log.md"), L("촬영 후 기록", "logs/development_log.md", "## 촬영 후 기록"), L("보고서 §5 요약", RP, "## 5. 날짜별 실패와 수정")])
@@ -324,7 +324,6 @@ def build():
     w("")
     w("## 6. 아직 남은 것 (⬜)")
     w("")
-    w("- [ ] 보고서의 `[[이름]]`, `[[학번]]` 채우기 → `python tools/build_report.py`")
     w("- [ ] 제출할 보고서 정하기: 저장소의 `report/report.md`는 지금 공유용 내용이고, 이전 제출용 원본은 `report/report_full.md`(컴퓨터에만 있음)")
     w("")
     (ROOT / "REVIEW_CHECKLIST.md").write_text("\n".join(out) + "\n", encoding="utf-8")

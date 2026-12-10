@@ -1,6 +1,6 @@
 # 스마트폰 영상으로 만든 파노라마: 단계별 선택 비교
 
-<p class="small">2026-2 Computer Vision Term Project · 이름 [[이름]] · 학번 [[학번]] · 코드 <a href="https://github.com/mingyu-gif/cv-term-project-panorama">github.com/mingyu-gif/cv-term-project-panorama</a><br>
+<p class="small">2026-2 Computer Vision Term Project · 이름 김민규 · 학번 12243650 · 코드 <a href="https://github.com/mingyu-gif/cv-term-project-panorama">github.com/mingyu-gif/cv-term-project-panorama</a><br>
 모든 수치는 <code>python main.py --all-experiments</code>로 다시 만들 수 있으며 저장소의 <code>results/</code> 통계 파일과 같다.</p>
 
 **요약.** 강의실을 iPhone 16으로 약 78° 돌려 찍은 영상에서 4장을 뽑아, 특징점 검출부터 블렌딩까지 모든 단계를 NumPy로 직접 구현해 하나의 파노라마로 이었다(그림 1). 단계마다 선택지를 바꿔 가며 실험 10개(E1a–E9)를 했다. 가장 큰 차이는 SIFT가 크기 변화를 제대로 다루게 한 개선에서 나왔고(맞은 짝 2252 → 11317개), 옆으로 걸으며 찍은 Set 2는 예상대로 가까운 물체에서 실패했다.
