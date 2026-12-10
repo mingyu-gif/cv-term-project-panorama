@@ -324,7 +324,7 @@ def build():
     w("")
     w("## 6. 아직 남은 것 (⬜)")
     w("")
-    w("- [ ] 제출할 보고서 정하기: 저장소의 `report/report.md`는 지금 공유용 내용이고, 이전 제출용 원본은 `report/report_full.md`(컴퓨터에만 있음)")
+    w("없음. 제출 보고서는 `report/report.md`(공유용 버전)로 확정 (2026-12-10).")
     w("")
     (ROOT / "REVIEW_CHECKLIST.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"REVIEW_CHECKLIST.md written ({len(out)} lines)")
