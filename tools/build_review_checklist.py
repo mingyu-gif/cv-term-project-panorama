@@ -237,9 +237,9 @@ def build():
          '"Summarize your experimental results in tables and figures, and discuss the following:"', "✅",
          evidence=[L("보고서 §3", RP, "## 3. 실험"), L("보고서 §4", RP, "## 4. 분석")])
     QS = [
-        ("Q1", "단계별로 가장 잘 된 선택과 이유", '"Which choice at each step worked best on your data, and why do you think it did?"', "1. **가장 잘 된 선택"),
-        ("Q2", "강의 예측과 다른 결과와 원인", '"Where did your results disagree with what the lectures would predict, and what explains the gap?"', "2. **강의 예측과 다른 점**"),
-        ("Q3", "강의 밖에서 필요했던 것: 증상·추가한 것·출처·제거 시 변화", '"What else did you need that was not covered in class, beyond the SIFT improvements in E1b? For each such part of your code, state the symptom you observed, what you added, where you learned it, and what happens when you remove it."', "3. **강의 밖에서 필요했던 것**"),
+        ("Q1", "단계별로 가장 잘 된 선택과 이유", '"Which choice at each step worked best on your data, and why do you think it did?"', "1. **가장 좋았던 선택"),
+        ("Q2", "강의 예측과 다른 결과와 원인", '"Where did your results disagree with what the lectures would predict, and what explains the gap?"', "2. **강의 예상과 달랐던 점**"),
+        ("Q3", "강의 밖에서 필요했던 것: 증상·추가한 것·출처·제거 시 변화", '"What else did you need that was not covered in class, beyond the SIFT improvements in E1b? For each such part of your code, state the symptom you observed, what you added, where you learned it, and what happens when you remove it."', "3. **강의에서 다루지 않았지만 필요했던 것**"),
         ("Q4", "Set 2가 실패하는 이유와 위반한 가정", '"Why does Set 2 fail, and which assumption of the homography model does it violate?"', "4. **Set 2가 실패하는 이유**"),
         ("Q5", "평면 파노라마 평가, 휴대폰과의 차이, 다음 시도", '"Is a planar panorama satisfactory? What does your phone do differently, and what would you try next?"', "5. **평면 파노라마는 만족스러운가**"),
     ]

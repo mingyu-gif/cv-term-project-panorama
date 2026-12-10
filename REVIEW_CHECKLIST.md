@@ -22,7 +22,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **✅** · PDF 1쪽, §1 Overview
   > "build a panorama from a video you shoot with your own smartphone … compare the choices available at each step on your own data and to explain, with the concepts from the lectures, why one choice works better than another."
   - 구현: [파이프라인 `stitch`](src/pipeline.py#L206) · [실행 진입점 `main.py`](main.py#L229)
-  - 결과·근거: [최종 파노라마](results/baseline/panorama.png) · [보고서 §3 실험](report/report.md#L36) · [보고서 §4 분석](report/report.md#L192)
+  - 결과·근거: [최종 파노라마](results/baseline/panorama.png) · [보고서 §3 실험](report/report.md#L36) · [보고서 §4 분석](report/report.md#L195)
 
 ## 2.1 Capturing the Video (PDF 1쪽)
 
@@ -114,7 +114,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **✅** · PDF 2쪽, §2.2 두 번째 문단
   > "The lectures covered only the two-image case. Which frame to use as the reference is left for you to decide."
   - 구현: [설정 `reference`](config/pipeline.json#L41)
-  - 결과·근거: [E8 first vs middle](report/report.md#L167) · [결정 근거 (보고서 §2 최종 설정)](report/report.md#L32)
+  - 결과·근거: [E8 first vs middle](report/report.md#L170) · [결정 근거 (보고서 §2 최종 설정)](report/report.md#L32)
 
 ### 2.2-k. 힌트: A의 열 스케일(정규화), best sample ≠ best homography(refit)
 - [ ] **✅** · PDF 2쪽, §2.2 Two hints
@@ -173,7 +173,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **✅** · PDF 2쪽, §2.3 E5
   > "forward vs. inverse, nearest vs. bilinear — number of holes"
   - 구현: [src/experiments/e5.py](src/experiments/e5.py) · [`--e5` 플래그](main.py#L241)
-  - 결과·근거: [table_holes.md](results/E5/table_holes.md) · [table_holes_per_frame.md](results/E5/table_holes_per_frame.md) · [fig_holes.png](results/E5/fig_holes.png) · [fig_zoom_holes.png](results/E5/fig_zoom_holes.png) · [notes.md](results/E5/notes.md) · [설정·seed](results/E5/config_used.json) · [보고서 E5](report/report.md#L127)
+  - 결과·근거: [table_holes.md](results/E5/table_holes.md) · [table_holes_per_frame.md](results/E5/table_holes_per_frame.md) · [fig_holes.png](results/E5/fig_holes.png) · [fig_zoom_holes.png](results/E5/fig_zoom_holes.png) · [notes.md](results/E5/notes.md) · [설정·seed](results/E5/config_used.json) · [보고서 E5](report/report.md#L130)
   - 확인 방법: `python main.py --e5`
   - 메모: hole 정의: [count_holes](src/warping.py#L266)
 
@@ -181,7 +181,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **✅** · PDF 2쪽, §2.3 E6
   > "blend the overlap as α·I₁ + (1 − α)·I₂, with α falling linearly from 1 to 0 across a band centered at the middle of the overlap. Compare band widths of 0 (a hard seam: each pixel from one frame only), 10, 50, and 200 px, and the whole overlap as in class — seam visibility and ghosting"
   - 구현: [src/experiments/e6.py](src/experiments/e6.py) · [`--e6` 플래그](main.py#L241)
-  - 결과·근거: [table_bands.md](results/E6/table_bands.md) · [table_per_pair.md](results/E6/table_per_pair.md) · [fig_seam.png](results/E6/fig_seam.png) · [fig_ghost.png](results/E6/fig_ghost.png) · [fig_zoom_crops.png](results/E6/fig_zoom_crops.png) · [notes.md](results/E6/notes.md) · [설정·seed](results/E6/config_used.json) · [보고서 E6](report/report.md#L140)
+  - 결과·근거: [table_bands.md](results/E6/table_bands.md) · [table_per_pair.md](results/E6/table_per_pair.md) · [fig_seam.png](results/E6/fig_seam.png) · [fig_ghost.png](results/E6/fig_ghost.png) · [fig_zoom_crops.png](results/E6/fig_zoom_crops.png) · [notes.md](results/E6/notes.md) · [설정·seed](results/E6/config_used.json) · [보고서 E6](report/report.md#L143)
   - 확인 방법: `python main.py --e6`
   - 메모: 지표 정의: [blend_metrics](src/blending.py#L148) (대리 지표, 확대 그림과 함께 판단)
 
@@ -189,7 +189,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **⚠️** · PDF 2쪽, §2.3 E7
   > "every 5 / 15 / 30 / 60 frames — inliers per pair, accumulated error at the last frame"
   - 구현: [src/experiments/e7.py](src/experiments/e7.py) · [`--e7` 플래그](main.py#L241)
-  - 결과·근거: [table_intervals.md](results/E7/table_intervals.md) · [table_pairs.md](results/E7/table_pairs.md) · [table_reference_chain.md](results/E7/table_reference_chain.md) · [fig_inliers_per_pair.png](results/E7/fig_inliers_per_pair.png) · [fig_inliers_mean.png](results/E7/fig_inliers_mean.png) · [fig_accumulated_error.png](results/E7/fig_accumulated_error.png) · [notes.md](results/E7/notes.md) · [설정·seed](results/E7/config_used.json) · [보고서 E7](report/report.md#L152)
+  - 결과·근거: [table_intervals.md](results/E7/table_intervals.md) · [table_pairs.md](results/E7/table_pairs.md) · [table_reference_chain.md](results/E7/table_reference_chain.md) · [fig_inliers_per_pair.png](results/E7/fig_inliers_per_pair.png) · [fig_inliers_mean.png](results/E7/fig_inliers_mean.png) · [fig_accumulated_error.png](results/E7/fig_accumulated_error.png) · [notes.md](results/E7/notes.md) · [설정·seed](results/E7/config_used.json) · [보고서 E7](report/report.md#L155)
   - 확인 방법: `python main.py --e7`
   - 메모: 누적 오차의 정의(손으로 찍은 anchor 기준)는 직접 설계: [ASSUMPTIONS E7 정의](ASSUMPTIONS.md#L157). 간격별 차이가 기준 불확실도 안이라 결론을 못 냄 — 해석 확인
 
@@ -197,7 +197,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **✅** · PDF 2쪽, §2.3 E8
   > "first vs. middle — area stretch of the end frames, canvas size"
   - 구현: [src/experiments/e8.py](src/experiments/e8.py) · [`--e8` 플래그](main.py#L241)
-  - 결과·근거: [table_reference.md](results/E8/table_reference.md) · [table_stretch_per_frame.md](results/E8/table_stretch_per_frame.md) · [fig_stretch.png](results/E8/fig_stretch.png) · [fig_panoramas.png](results/E8/fig_panoramas.png) · [notes.md](results/E8/notes.md) · [설정·seed](results/E8/config_used.json) · [보고서 E8](report/report.md#L167)
+  - 결과·근거: [table_reference.md](results/E8/table_reference.md) · [table_stretch_per_frame.md](results/E8/table_stretch_per_frame.md) · [fig_stretch.png](results/E8/fig_stretch.png) · [fig_panoramas.png](results/E8/fig_panoramas.png) · [notes.md](results/E8/notes.md) · [설정·seed](results/E8/config_used.json) · [보고서 E8](report/report.md#L170)
   - 확인 방법: `python main.py --e8`
   - 메모: 면적 늘어남 정의: [area_stretch](src/warping.py#L76)
 
@@ -205,7 +205,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **✅** · PDF 2쪽, §2.3 E9
   > "run the same pipeline on Set 2 — where and how it breaks"
   - 구현: [src/experiments/e9.py](src/experiments/e9.py) · [`--e9` 플래그](main.py#L241)
-  - 결과·근거: [table_pairs.md](results/E9/table_pairs.md) · [fig_pair_00_layers.png](results/E9/fig_pair_00_layers.png) · [fig_pair_01_layers.png](results/E9/fig_pair_01_layers.png) · [fig_overlap_difference.png](results/E9/fig_overlap_difference.png) · [panorama_attempt.jpg](results/E9/panorama_attempt.jpg) · [notes.md](results/E9/notes.md) · [설정·seed](results/E9/config_used.json) · [보고서 E9](report/report.md#L179)
+  - 결과·근거: [table_pairs.md](results/E9/table_pairs.md) · [fig_pair_00_layers.png](results/E9/fig_pair_00_layers.png) · [fig_pair_01_layers.png](results/E9/fig_pair_01_layers.png) · [fig_overlap_difference.png](results/E9/fig_overlap_difference.png) · [panorama_attempt.jpg](results/E9/panorama_attempt.jpg) · [notes.md](results/E9/notes.md) · [설정·seed](results/E9/config_used.json) · [보고서 E9](report/report.md#L182)
   - 확인 방법: `python main.py --e9`
 
 ### 2.3-CP. Check points: 인접 쌍마다 손으로 5점, 겹침에 고르게, 추출 프레임 좌표, 지정 JSON
@@ -220,36 +220,36 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 ### 2.4-0. 결과를 표·그림으로 요약
 - [ ] **✅** · PDF 3쪽, §2.4 첫 문장
   > "Summarize your experimental results in tables and figures, and discuss the following:"
-  - 결과·근거: [보고서 §3](report/report.md#L36) · [보고서 §4](report/report.md#L192)
+  - 결과·근거: [보고서 §3](report/report.md#L36) · [보고서 §4](report/report.md#L195)
 
 ### 2.4-Q1. 단계별로 가장 잘 된 선택과 이유
 - [ ] **⚠️** · PDF 3쪽, §2.4 1번째 질문
   > "Which choice at each step worked best on your data, and why do you think it did?"
-  - 결과·근거: [보고서 §4 Q1](report/report.md#L194)
+  - 결과·근거: [보고서 §4 Q1](report/report.md#L197)
   - 메모: AI 초안. 본인이 설명할 수 있어야 함 (§4: 설명하지 못하면 감점)
 
 ### 2.4-Q2. 강의 예측과 다른 결과와 원인
 - [ ] **⚠️** · PDF 3쪽, §2.4 2번째 질문
   > "Where did your results disagree with what the lectures would predict, and what explains the gap?"
-  - 결과·근거: [보고서 §4 Q2](report/report.md#L195)
+  - 결과·근거: [보고서 §4 Q2](report/report.md#L198)
   - 메모: AI 초안. 본인이 설명할 수 있어야 함 (§4: 설명하지 못하면 감점)
 
 ### 2.4-Q3. 강의 밖에서 필요했던 것: 증상·추가한 것·출처·제거 시 변화
 - [ ] **⚠️** · PDF 3쪽, §2.4 3번째 질문
   > "What else did you need that was not covered in class, beyond the SIFT improvements in E1b? For each such part of your code, state the symptom you observed, what you added, where you learned it, and what happens when you remove it."
-  - 결과·근거: [보고서 §4 Q3](report/report.md#L196) · [강의 범위 밖 요소 표](ASSUMPTIONS.md#L23) · [퇴화 검사 on/off 측정](results/E4/table_degenerate_check.md)
+  - 결과·근거: [보고서 §4 Q3](report/report.md#L199) · [강의 범위 밖 요소 표](ASSUMPTIONS.md#L23) · [퇴화 검사 on/off 측정](results/E4/table_degenerate_check.md)
   - 메모: AI 초안. 본인이 설명할 수 있어야 함 (§4: 설명하지 못하면 감점)
 
 ### 2.4-Q4. Set 2가 실패하는 이유와 위반한 가정
 - [ ] **⚠️** · PDF 3쪽, §2.4 4번째 질문
   > "Why does Set 2 fail, and which assumption of the homography model does it violate?"
-  - 결과·근거: [보고서 §4 Q4](report/report.md#L201)
+  - 결과·근거: [보고서 §4 Q4](report/report.md#L204)
   - 메모: AI 초안. 본인이 설명할 수 있어야 함 (§4: 설명하지 못하면 감점)
 
 ### 2.4-Q5. 평면 파노라마 평가, 휴대폰과의 차이, 다음 시도
 - [ ] **⚠️** · PDF 3쪽, §2.4 5번째 질문
   > "Is a planar panorama satisfactory? What does your phone do differently, and what would you try next?"
-  - 결과·근거: [보고서 §4 Q5](report/report.md#L202)
+  - 결과·근거: [보고서 §4 Q5](report/report.md#L205)
   - 메모: AI 초안. 본인이 설명할 수 있어야 함 (§4: 설명하지 못하면 감점)
 
 ## 3. Deliverables (PDF 3쪽)
@@ -258,14 +258,14 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **⚠️** · PDF 3쪽, §3 Final report
   > "Final report (PDF, up to 10 pages): capture settings, pipeline overview, experiments, result analysis, a dated log of what failed and what you changed, and a record of your AI use"
   - 구현: [보고서 원본 report.md](report/report.md) · [PDF 변환 tools/build_report.py](tools/build_report.py)
-  - 결과·근거: [report.pdf (8쪽)](report/report.pdf) · [촬영 설정](report/report.md#L10) · [파이프라인 개요](report/report.md#L20) · [실험](report/report.md#L36) · [결과 분석](report/report.md#L192) · [날짜별 실패·수정](report/report.md#L204) · [AI 사용 기록](report/report.md#L216) · [참고문헌](report/report.md#L222)
+  - 결과·근거: [report.pdf (8쪽)](report/report.pdf) · [촬영 설정](report/report.md#L10) · [파이프라인 개요](report/report.md#L20) · [실험](report/report.md#L36) · [결과 분석](report/report.md#L195) · [날짜별 실패·수정](report/report.md#L207) · [AI 사용 기록](report/report.md#L219) · [참고문헌](report/report.md#L225)
   - 확인 방법: `python tools/build_report.py` → 쪽수 출력
   - 메모: 첫 줄에 이름·학번·저장소 링크 기입: [보고서 첫 줄](report/report.md#L3)
 
 ### 3-b. 날짜별 실패·수정 기록
 - [ ] **✅** · PDF 3쪽, §3 Final report
   > "a dated log of what failed and what you changed"
-  - 결과·근거: [logs/development_log.md (전체)](logs/development_log.md) · [촬영 후 기록](logs/development_log.md#L27) · [보고서 §5 요약](report/report.md#L204)
+  - 결과·근거: [logs/development_log.md (전체)](logs/development_log.md) · [촬영 후 기록](logs/development_log.md#L27) · [보고서 §5 요약](report/report.md#L207)
 
 ### 3-c. 소스 코드: GitHub 링크, 단계별 함수, 실험마다 플래그 하나, README, requirements.txt
 - [ ] **✅** · PDF 3쪽, §3 Source code
@@ -289,7 +289,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 ### 4-b. 생성형 AI 사용 기록: 물은 것, 유지·변경과 이유, 본인이 찾은 AI 오류 ≥ 1
 - [ ] **⚠️** · PDF 3쪽, §4 둘째
   > "Use of generative AI tools (ChatGPT, Claude, etc.) is permitted, but it must be documented in the report: what you asked, what you kept or changed and why, and at least one error you found in the AI's output."
-  - 결과·근거: [보고서 §6](report/report.md#L216) · [logs/ai_usage.md](logs/ai_usage.md) · [본인이 찾은 AI 오류 표](logs/ai_usage.md#L36) · [AI에게 준 작업 지시서](CLAUDE_CV_PROJECT_IMPLEMENTATION_BRIEF.md)
+  - 결과·근거: [보고서 §6](report/report.md#L219) · [logs/ai_usage.md](logs/ai_usage.md) · [본인이 찾은 AI 오류 표](logs/ai_usage.md#L36) · [AI에게 준 작업 지시서](CLAUDE_CV_PROJECT_IMPLEMENTATION_BRIEF.md)
   - 메모: 오류 2건은 본인이 실제로 발견한 것(점 이동량 안내 오류, 주석 도구 단축키 충돌). 표현과 범위를 본인이 확인
 
 ### 4-c. 기종과 촬영 설정(해상도, 흔들림 보정) 기록
@@ -313,12 +313,12 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 ### 4-f. Set 2 실패는 숨기지 말고 분석
 - [ ] **✅** · PDF 3쪽, §4 여섯째
   > "Set 2 failing to stitch is expected. Analyze how it fails rather than trying to hide it."
-  - 결과·근거: [보고서 E9](report/report.md#L179) · [results/E9](results/E9)
+  - 결과·근거: [보고서 E9](report/report.md#L182) · [results/E9](results/E9)
 
 ### 4-g. 남의 코드 참고 시 출처, 그대로 복사는 표절
 - [ ] **✅** · PDF 3쪽, §4 일곱째
   > "If you reference others' code, you must cite the source; verbatim copying will be treated as plagiarism."
-  - 결과·근거: [보고서 참고문헌](report/report.md#L222)
+  - 결과·근거: [보고서 참고문헌](report/report.md#L225)
   - 메모: 외부 코드를 복사하지 않음(OpenCV 교차 검증은 테스트 전용). 참고한 문헌·문서는 참고문헌에 표기
 
 ## 5. 본인이 판단·확인해야 할 것 (⚠️ 항목 모음)
