@@ -260,7 +260,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
   - 구현: [보고서 원본 report.md](report/report.md) · [PDF 변환 tools/build_report.py](tools/build_report.py)
   - 결과·근거: [report.pdf (8쪽)](report/report.pdf) · [촬영 설정](report/report.md#L10) · [파이프라인 개요](report/report.md#L20) · [실험](report/report.md#L36) · [결과 분석](report/report.md#L192) · [날짜별 실패·수정](report/report.md#L204) · [AI 사용 기록](report/report.md#L216) · [참고문헌](report/report.md#L222)
   - 확인 방법: `python tools/build_report.py` → 쪽수 출력
-  - 메모: 이름·학번·GitHub 링크가 `[[ ]]`로 비어 있음: [보고서 첫 줄](report/report.md#L3)
+  - 메모: 이름·학번이 `[[ ]]`로 비어 있음: [보고서 첫 줄](report/report.md#L3)
 
 ### 3-b. 날짜별 실패·수정 기록
 - [ ] **✅** · PDF 3쪽, §3 Final report
@@ -268,10 +268,10 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
   - 결과·근거: [logs/development_log.md (전체)](logs/development_log.md) · [촬영 후 기록](logs/development_log.md#L27) · [보고서 §5 요약](report/report.md#L204)
 
 ### 3-c. 소스 코드: GitHub 링크, 단계별 함수, 실험마다 플래그 하나, README, requirements.txt
-- [ ] **⬜** · PDF 3쪽, §3 Source code
+- [ ] **✅** · PDF 3쪽, §3 Source code
   > "Source code (GitHub repository link): one function per step, each experiment reproducible with a single command-line flag; include README and requirements.txt"
   - 구현: [단계별 함수 표 (README 7절)](README.md#L137) · [실험 플래그](main.py#L241) · [README.md](README.md) · [requirements.txt](requirements.txt)
-  - 메모: GitHub 저장소는 아직 없음. 코드·README·requirements는 준비됨
+  - 메모: 저장소: https://github.com/mingyu-gif/cv-term-project-panorama (2026-12-10 첫 업로드). 보고서 첫 줄에 링크 있음
 
 ### 3-d. 데이터: 원본 영상, 추출 프레임 + summary.json, 모든 실험 통계, check point JSON, 최종 파노라마
 - [ ] **✅** · PDF 3쪽, §3 Data
@@ -336,6 +336,6 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 
 ## 6. 아직 남은 것 (⬜)
 
-- [ ] 보고서의 `[[이름]]`, `[[학번]]`, `[[GitHub 저장소 링크]]` 채우기 → `python tools/build_report.py`
-- [ ] GitHub 저장소 만들고 올리기 (3-c)
+- [ ] 보고서의 `[[이름]]`, `[[학번]]` 채우기 → `python tools/build_report.py`
+- [ ] 제출할 보고서 정하기: 저장소의 `report/report.md`는 지금 공유용 내용이고, 이전 제출용 원본은 `report/report_full.md`(컴퓨터에만 있음)
 

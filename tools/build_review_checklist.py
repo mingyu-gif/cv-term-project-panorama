@@ -259,15 +259,15 @@ def build():
          evidence=[F(f"report.pdf ({pages}쪽)", "report/report.pdf"), L("촬영 설정", RP, "## 1. 촬영"), L("파이프라인 개요", RP, "## 2. 방법"), L("실험", RP, "## 3. 실험"),
                    L("결과 분석", RP, "## 4. 분석"), L("날짜별 실패·수정", RP, "## 5. 날짜별 실패와 수정"), L("AI 사용 기록", RP, "## 6. 생성형 AI 사용 기록"), L("참고문헌", RP, "## 참고문헌")],
          check="`python tools/build_report.py` → 쪽수 출력",
-         note="이름·학번·GitHub 링크가 `[[ ]]`로 비어 있음: " + L("보고서 첫 줄", RP, "[[이름]]"))
+         note="이름·학번이 `[[ ]]`로 비어 있음: " + L("보고서 첫 줄", RP, "[[이름]]"))
     item("3-b", "날짜별 실패·수정 기록", 3, "§3 Final report",
          '"a dated log of what failed and what you changed"', "✅",
          evidence=[F("logs/development_log.md (전체)", "logs/development_log.md"), L("촬영 후 기록", "logs/development_log.md", "## 촬영 후 기록"), L("보고서 §5 요약", RP, "## 5. 날짜별 실패와 수정")])
     item("3-c", "소스 코드: GitHub 링크, 단계별 함수, 실험마다 플래그 하나, README, requirements.txt", 3, "§3 Source code",
          '"Source code (GitHub repository link): one function per step, each experiment reproducible with a single command-line flag; include README and requirements.txt"',
-         "⬜",
+         "✅",
          impl=[L("단계별 함수 표 (README 7절)", "README.md", "## 7. 구현 구조"), L("실험 플래그", "main.py", 'g.add_argument(f"--{e}"'), F("README.md", "README.md"), F("requirements.txt", "requirements.txt")],
-         note="GitHub 저장소는 아직 없음. 코드·README·requirements는 준비됨")
+         note="저장소: https://github.com/mingyu-gif/cv-term-project-panorama (2026-12-10 첫 업로드). 보고서 첫 줄에 링크 있음")
     item("3-d", "데이터: 원본 영상, 추출 프레임 + summary.json, 모든 실험 통계, check point JSON, 최종 파노라마", 3, "§3 Data",
          '"original videos (as a cloud-storage link if a file exceeds GitHub\'s limit), the extracted frames with the summary.json from extract_frames.py, the statistics of every experiment, the check points (JSON), and the final panoramas"',
          "✅",
@@ -324,8 +324,8 @@ def build():
     w("")
     w("## 6. 아직 남은 것 (⬜)")
     w("")
-    w("- [ ] 보고서의 `[[이름]]`, `[[학번]]`, `[[GitHub 저장소 링크]]` 채우기 → `python tools/build_report.py`")
-    w("- [ ] GitHub 저장소 만들고 올리기 (3-c)")
+    w("- [ ] 보고서의 `[[이름]]`, `[[학번]]` 채우기 → `python tools/build_report.py`")
+    w("- [ ] 제출할 보고서 정하기: 저장소의 `report/report.md`는 지금 공유용 내용이고, 이전 제출용 원본은 `report/report_full.md`(컴퓨터에만 있음)")
     w("")
     (ROOT / "REVIEW_CHECKLIST.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"REVIEW_CHECKLIST.md written ({len(out)} lines)")
