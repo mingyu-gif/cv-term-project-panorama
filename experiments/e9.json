@@ -1,0 +1,6 @@
+{
+  "_comment": "E9 Parallax on Set 2. Optional hand-marked near/far points: data/checkpoints/set2_default_nearfar.json.",
+  "frames_set": "set2_default",
+  "second_layer_min_matches": 12,
+  "max_pair_figures": 4
+}

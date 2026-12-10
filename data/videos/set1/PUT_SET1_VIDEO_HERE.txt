@@ -1,0 +1,1 @@
+Set 1 영상(회전, 60-80°) 파일 하나를 이 폴더에 넣으세요 (.mp4/.mov). 그다음: python main.py --prepare-videos

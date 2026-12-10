@@ -1,0 +1,74 @@
+{
+  "summary": [
+    {
+      "reference": "first",
+      "ref_index": 0,
+      "canvas_w": "inf",
+      "canvas_h": "inf",
+      "canvas_megapixels": "inf",
+      "unbounded": true,
+      "rendered_w": 6639,
+      "rendered_h": 11999,
+      "clipped_for_rendering": true,
+      "stretch_first_frame": 1.0,
+      "stretch_last_frame": "inf",
+      "stretch_max": "inf"
+    },
+    {
+      "reference": "middle",
+      "ref_index": 1,
+      "canvas_w": 6904.0,
+      "canvas_h": 2720.0,
+      "canvas_megapixels": 18.77888,
+      "unbounded": false,
+      "rendered_w": 6904,
+      "rendered_h": 2720,
+      "clipped_for_rendering": false,
+      "stretch_first_frame": 1.719981251933435,
+      "stretch_last_frame": 8.116505492804059,
+      "stretch_max": 8.116505492804059
+    }
+  ],
+  "per_frame": [
+    {
+      "reference": "first",
+      "frame": 0,
+      "area_stretch": 1.0
+    },
+    {
+      "reference": "first",
+      "frame": 1,
+      "area_stretch": 1.6740624309840788
+    },
+    {
+      "reference": "first",
+      "frame": 2,
+      "area_stretch": 22.490193626433378
+    },
+    {
+      "reference": "first",
+      "frame": 3,
+      "area_stretch": "inf"
+    },
+    {
+      "reference": "middle",
+      "frame": 0,
+      "area_stretch": 1.719981251933435
+    },
+    {
+      "reference": "middle",
+      "frame": 1,
+      "area_stretch": 1.0
+    },
+    {
+      "reference": "middle",
+      "frame": 2,
+      "area_stretch": 1.5648721766892502
+    },
+    {
+      "reference": "middle",
+      "frame": 3,
+      "area_stretch": 8.116505492804059
+    }
+  ]
+}

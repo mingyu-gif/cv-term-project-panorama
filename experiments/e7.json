@@ -1,0 +1,5 @@
+{
+  "_comment": "E7 Frame interval. All intervals are cut at the last frame of set1_every60 (anchor). Accumulated error uses the hand-marked anchor pairs in data/checkpoints/set1_every60.json.",
+  "intervals": [5, 15, 30, 60],
+  "anchor_set": "set1_every60"
+}

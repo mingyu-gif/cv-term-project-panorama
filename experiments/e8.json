@@ -1,0 +1,5 @@
+{
+  "_comment": "E8 Reference frame: first vs middle.",
+  "references": ["first", "middle"],
+  "render": true
+}

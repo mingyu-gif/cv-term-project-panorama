@@ -1,0 +1,1 @@
+Set 2 영상(옆으로 2-3 m 걷기, 1 m 이내 물체) 파일 하나를 이 폴더에 넣으세요 (.mp4/.mov). 그다음: python main.py --prepare-videos

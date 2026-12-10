@@ -1,0 +1,11 @@
+{
+  "_comment": "E1a Detector. Harris (fixed scale) vs SIFT detector, same descriptor and matcher. descriptor_improvements: 'pipeline' = use config/pipeline.json sift.improvements, or a list (e.g. [] for the lecture baseline).",
+  "copy_frame": "middle",
+  "factors": [1.5, 2.0, 3.0],
+  "ratio": 0.75,
+  "tol_copies": 2.0,
+  "adjacent_tolerances_px": [2, 5, 10],
+  "adjacent_primary_tol_px": 5,
+  "descriptor_improvements": [],
+  "equalize_keypoints": true
+}

@@ -1,0 +1,65 @@
+{
+  "_comment": "Pipeline defaults used by --baseline and as the fixed setting of every experiment except the factor that experiment varies. Keys starting with _ are ignored. After E1b, run `python main.py --freeze-descriptor` (or edit sift.improvements by hand) to fix the SIFT version used by E2-E9.",
+  "detector": "sift",
+  "sift": {
+    "n_octaves": null,
+    "n_intervals": 2,
+    "sigma0": 1.6,
+    "init_sigma": 0.5,
+    "contrast_threshold": 0.015,
+    "border": 5,
+    "edge_r": 10.0,
+    "max_keypoints": null,
+    "improvements": [
+      "scale_window",
+      "orient_interp",
+      "trilinear",
+      "clip",
+      "upsample",
+      "multi_orient"
+    ]
+  },
+  "harris": {
+    "sigma_i": 2.0,
+    "k": 0.04,
+    "rel_threshold": 0.01,
+    "nms_radius": 3,
+    "border": 8,
+    "max_keypoints": null,
+    "descriptor_sigma": 1.6
+  },
+  "matching": {
+    "ratio": 0.75
+  },
+  "ransac": {
+    "iterations": 1000,
+    "tau": 3.0,
+    "refit": true,
+    "normalize": true,
+    "seed": 0
+  },
+  "reference": "middle",
+  "warping": {
+    "method": "inverse",
+    "interp": "bilinear"
+  },
+  "blending": {
+    "band": 50,
+    "_why": "Chosen from E6 (2026-11-24): 50 px removes the seam step (seam_excess_grad -0.0008 vs 0.0056 for a hard seam) with 15x less ghosting than the whole overlap (0.0012 vs 0.0185)."
+  },
+  "canvas": {
+    "max_side": 12000
+  },
+  "descriptor_frozen": {
+    "source": "results/E1b/recommended_sift.json",
+    "date": "2026-11-24",
+    "improvements": [
+      "scale_window",
+      "orient_interp",
+      "trilinear",
+      "clip",
+      "upsample",
+      "multi_orient"
+    ]
+  }
+}

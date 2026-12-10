@@ -1,0 +1,190 @@
+{
+  "WARNING": "SYNTHETIC DATA - code verification only, NOT a result of the assignment",
+  "config": {
+    "detector": "sift",
+    "sift": {
+      "n_octaves": null,
+      "n_intervals": 2,
+      "sigma0": 1.6,
+      "init_sigma": 0.5,
+      "contrast_threshold": 0.015,
+      "border": 5,
+      "edge_r": 10.0,
+      "max_keypoints": null,
+      "improvements": []
+    },
+    "harris": {
+      "sigma_i": 2.0,
+      "k": 0.04,
+      "rel_threshold": 0.01,
+      "nms_radius": 3,
+      "border": 8,
+      "max_keypoints": null,
+      "descriptor_sigma": 1.6
+    },
+    "matching": {
+      "ratio": 0.75
+    },
+    "ransac": {
+      "iterations": 1000,
+      "tau": 3.0,
+      "refit": true,
+      "normalize": true,
+      "seed": 0
+    },
+    "reference": "middle",
+    "warping": {
+      "method": "inverse",
+      "interp": "bilinear"
+    },
+    "blending": {
+      "band": "whole"
+    },
+    "canvas": {
+      "max_side": 12000
+    },
+    "descriptor_frozen": {
+      "source": null,
+      "date": null
+    }
+  },
+  "seed": 0,
+  "n_frames": 3,
+  "step_deg": 15.0,
+  "size": [
+    1280,
+    720
+  ],
+  "features": [
+    {
+      "frame": 0,
+      "keypoints": 2505,
+      "time_s": 0.174
+    },
+    {
+      "frame": 1,
+      "keypoints": 2611,
+      "time_s": 0.171
+    },
+    {
+      "frame": 2,
+      "keypoints": 2712,
+      "time_s": 0.175
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "0-1",
+      "matches": 672,
+      "inliers": 385,
+      "H_error_vs_truth_mean_px": 0.201950213897863,
+      "H_error_vs_truth_max_px": 0.8793768840885139
+    },
+    {
+      "pair": "1-2",
+      "matches": 747,
+      "inliers": 475,
+      "H_error_vs_truth_mean_px": 0.24906887453290405,
+      "H_error_vs_truth_max_px": 1.0784364020126151
+    }
+  ],
+  "parallax_pair": {
+    "matches": 1086,
+    "inliers": 552,
+    "inlier_rate_near_board": 0.00202020202020202,
+    "inlier_rate_background": 0.9323181049069373
+  },
+  "panorama": {
+    "shape": [
+      930,
+      2190,
+      3
+    ],
+    "reference": 1,
+    "finite": true,
+    "canvas_clipped": false
+  },
+  "true_H_pairwise": [
+    [
+      [
+        1.4551200109162963,
+        -0.022722663444287115,
+        -438.8744600340562
+      ],
+      [
+        0.14660151379830583,
+        1.2643850184954162,
+        -101.84475262556067
+      ],
+      [
+        0.0003592059262303408,
+        -1.1758025789879452e-05,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.4653349733194718,
+        0.006741490524262794,
+        -452.54986052426113
+      ],
+      [
+        0.12638079933235727,
+        1.2802224598697491,
+        -103.0252340082979
+      ],
+      [
+        0.0003617088188708469,
+        7.498661275555342e-06,
+        1.0
+      ]
+    ]
+  ],
+  "estimated_H_pairwise": [
+    [
+      [
+        1.457586201758563,
+        -0.0232813249010614,
+        -439.93453010697914
+      ],
+      [
+        0.14802246512840467,
+        1.2645724189136194,
+        -102.58354438605123
+      ],
+      [
+        0.00036167129830100384,
+        -1.3704581899347403e-05,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.4586561248261067,
+        0.006095938466226928,
+        -449.42525284304213
+      ],
+      [
+        0.12422917472021382,
+        1.2760470736316973,
+        -101.39970228847612
+      ],
+      [
+        0.0003570122041048539,
+        6.188169261823757e-06,
+        1.0
+      ]
+    ]
+  ],
+  "environment": {
+    "timestamp": "2026-11-21T19:06:24",
+    "python": "3.12.7",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "numpy": "2.4.2",
+    "opencv": "4.13.0",
+    "matplotlib": "3.10.8",
+    "command": "main.py --synthetic-demo",
+    "source_hash": "5e49de1add66"
+  },
+  "seconds": 3.84
+}

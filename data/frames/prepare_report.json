@@ -1,0 +1,78 @@
+{
+  "sets": {
+    "set1_default": {
+      "video": "/home/affctiv/Desktop/mingyu/CV/data/videos/set1/IMG_3659.MOV",
+      "out": "/home/affctiv/Desktop/mingyu/CV/data/frames/set1_default",
+      "args": [
+        "--set",
+        "1",
+        "--overlap",
+        "0.6"
+      ],
+      "returncode": 0,
+      "capture_check": "ok"
+    },
+    "set1_every5": {
+      "video": "/home/affctiv/Desktop/mingyu/CV/data/videos/set1/IMG_3659.MOV",
+      "out": "/home/affctiv/Desktop/mingyu/CV/data/frames/set1_every5",
+      "args": [
+        "--set",
+        "1",
+        "--every",
+        "5"
+      ],
+      "returncode": 0,
+      "capture_check": "ok"
+    },
+    "set1_every15": {
+      "video": "/home/affctiv/Desktop/mingyu/CV/data/videos/set1/IMG_3659.MOV",
+      "out": "/home/affctiv/Desktop/mingyu/CV/data/frames/set1_every15",
+      "args": [
+        "--set",
+        "1",
+        "--every",
+        "15"
+      ],
+      "returncode": 0,
+      "capture_check": "ok"
+    },
+    "set1_every30": {
+      "video": "/home/affctiv/Desktop/mingyu/CV/data/videos/set1/IMG_3659.MOV",
+      "out": "/home/affctiv/Desktop/mingyu/CV/data/frames/set1_every30",
+      "args": [
+        "--set",
+        "1",
+        "--every",
+        "30"
+      ],
+      "returncode": 0,
+      "capture_check": "ok"
+    },
+    "set1_every60": {
+      "video": "/home/affctiv/Desktop/mingyu/CV/data/videos/set1/IMG_3659.MOV",
+      "out": "/home/affctiv/Desktop/mingyu/CV/data/frames/set1_every60",
+      "args": [
+        "--set",
+        "1",
+        "--every",
+        "60"
+      ],
+      "returncode": 0,
+      "capture_check": "ok"
+    },
+    "set2_default": {
+      "video": "/home/affctiv/Desktop/mingyu/CV/data/videos/set2/IMG_3660.MOV",
+      "out": "/home/affctiv/Desktop/mingyu/CV/data/frames/set2_default",
+      "args": [
+        "--set",
+        "2",
+        "--overlap",
+        "0.6"
+      ],
+      "returncode": 0,
+      "capture_check": "ok"
+    }
+  },
+  "missing_videos": [],
+  "ok": true
+}

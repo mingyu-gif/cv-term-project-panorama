@@ -1,0 +1,893 @@
+{
+  "steps": [
+    {
+      "step": 0,
+      "version": "baseline",
+      "added": "-",
+      "kept": "-",
+      "total_correct": 2252,
+      "mean_precision": 0.4870585949563881,
+      "delta_correct": null,
+      "delta_precision": null,
+      "kp_original": 1881,
+      "decided_by": "-"
+    },
+    {
+      "step": 1,
+      "version": "scale_window",
+      "added": "scale_window",
+      "kept": true,
+      "total_correct": 2993,
+      "mean_precision": 0.7006377168619253,
+      "delta_correct": 741,
+      "delta_precision": 0.21357912190553724,
+      "kp_original": 1881,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 6.1 (descriptor relative to the key-point scale); [VLFeat] SIFT docs",
+      "observed_failure": "Baseline on the downscaled copies: 2x (exactly one octave) gave 445 correct / precision 0.67, but 1.5x gave 30 / 0.10 and 3x gave 20 / 0.08. Key-point locations were still found (repeatability 0.68 at 1.5x, 0.73 at 3x), so the failure is in the descriptor: the 16x16 window is fixed per octave and covers a different image area when the scale change is not a power of two."
+    },
+    {
+      "step": 2,
+      "version": "scale_window+s3_sampling",
+      "added": "s3_sampling",
+      "kept": false,
+      "total_correct": 3403,
+      "mean_precision": 0.6145744164065234,
+      "delta_correct": 410,
+      "delta_precision": -0.08606330045540189,
+      "kp_original": 2466,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 3.2 (repeatability is highest with 3 scale samples per octave)",
+      "observed_failure": "Same scale-change failure as above (1.5x and 3x); hypothesis: the lecture's sqrt(2) scale sampling quantises the key-point scale too coarsely."
+    },
+    {
+      "step": 3,
+      "version": "scale_window+orient_gauss",
+      "added": "orient_gauss",
+      "kept": false,
+      "total_correct": 3137,
+      "mean_precision": 0.7017498115940617,
+      "delta_correct": 144,
+      "delta_precision": 0.0011120947321363595,
+      "kp_original": 1881,
+      "decided_by": "experiments/e1b.json keep",
+      "source": "[Lowe04] Sec. 5",
+      "observed_failure": "Baseline on the 15-degree copy: precision 0.35 versus 0.80 at 30 degrees, and 11 % of the repeated key-points had an orientation error above 10 degrees; hypothesis: the corners of the square 16x16 window enter and leave the region under rotation and change the histogram peak."
+    },
+    {
+      "step": 4,
+      "version": "scale_window+orient_interp",
+      "added": "orient_interp",
+      "kept": true,
+      "total_correct": 3136,
+      "mean_precision": 0.7282119256905993,
+      "delta_correct": 143,
+      "delta_precision": 0.027574208828674007,
+      "kp_original": 1881,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 5",
+      "observed_failure": "Baseline on the 15-degree copy: the median orientation error of repeated key-points was exactly 5.0 degrees (half of a 10-degree bin), while it was ~0 at 30 and 90 degrees (multiples of 10); precision 0.35 at 15 degrees versus 0.80 at 30 and 0.93 at 90."
+    },
+    {
+      "step": 5,
+      "version": "scale_window+orient_interp+subpixel",
+      "added": "subpixel",
+      "kept": false,
+      "total_correct": 2233,
+      "mean_precision": 0.7778445363572349,
+      "delta_correct": -903,
+      "delta_precision": 0.0496326106666356,
+      "kp_original": 1311,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 4; [BL02]",
+      "observed_failure": "Hypothesis (not measured directly): baseline positions are integers in the octave grid, so at coarse octaves a position error of up to 2^o input pixels can exceed the 2-px tolerance of test_pairs.correct_matches."
+    },
+    {
+      "step": 6,
+      "version": "scale_window+orient_interp+edge",
+      "added": "edge",
+      "kept": false,
+      "total_correct": 1507,
+      "mean_precision": 0.8021413018597278,
+      "delta_correct": -1629,
+      "delta_precision": 0.07392937616912842,
+      "kp_original": 708,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 4.1",
+      "observed_failure": "Hypothesis: the classroom has many long straight edges (desk and blind edges); key-points on them are poorly localised along the edge and look alike, which may produce ambiguous matches."
+    },
+    {
+      "step": 7,
+      "version": "scale_window+orient_interp+trilinear",
+      "added": "trilinear",
+      "kept": true,
+      "total_correct": 3500,
+      "mean_precision": 0.7328388808066121,
+      "delta_correct": 364,
+      "delta_precision": 0.004626955116012743,
+      "kp_original": 1881,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 6.1",
+      "observed_failure": "Same descriptor failure as for scale_window (key-points found at the right place but matched wrongly: 1.5x repeatability 0.68 vs precision 0.10); hypothesis: hard binning makes the descriptor jump when a gradient sample moves slightly across a cell or orientation-bin boundary."
+    },
+    {
+      "step": 8,
+      "version": "scale_window+orient_interp+trilinear+gauss_weight",
+      "added": "gauss_weight",
+      "kept": false,
+      "total_correct": 3482,
+      "mean_precision": 0.7297417890224067,
+      "delta_correct": -18,
+      "delta_precision": -0.0030970917842053636,
+      "kp_original": 1881,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 6.1",
+      "observed_failure": "Hypothesis: samples far from the window centre are the most affected by small mis-registration; tried to see whether down-weighting them helps."
+    },
+    {
+      "step": 9,
+      "version": "scale_window+orient_interp+trilinear+clip",
+      "added": "clip",
+      "kept": true,
+      "total_correct": 3541,
+      "mean_precision": 0.7371297697434648,
+      "delta_correct": 41,
+      "delta_precision": 0.004290888936852699,
+      "kp_original": 1881,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 6.1",
+      "observed_failure": "No illumination failure was observed (the copies come from the same frame, so lighting is identical); tried to check that it does not hurt."
+    },
+    {
+      "step": 10,
+      "version": "scale_window+orient_interp+trilinear+clip+upsample",
+      "added": "upsample",
+      "kept": true,
+      "total_correct": 9534,
+      "mean_precision": 0.7471065187142143,
+      "delta_correct": 5993,
+      "delta_precision": 0.009976748970749516,
+      "kp_original": 6003,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 3.3 (doubling the image increases the number of stable key-points)",
+      "observed_failure": "Few key-points survive strong downscaling: 1881 key-points in the original frame but only 308 in the 3x copy (1073 in the 1.5x copy), which limits the number of possible correct matches."
+    },
+    {
+      "step": 11,
+      "version": "scale_window+orient_interp+trilinear+clip+upsample+multi_orient",
+      "added": "multi_orient",
+      "kept": true,
+      "total_correct": 11317,
+      "mean_precision": 0.7626710515175102,
+      "delta_correct": 1783,
+      "delta_precision": 0.01556453280329595,
+      "kp_original": 6900,
+      "decided_by": "auto rule",
+      "source": "[Lowe04] Sec. 5",
+      "observed_failure": "Baseline: 10-13 % of repeated key-points had an orientation error above 10 degrees on the 1.5x (13 %), 3x (13 %), 15-degree (11 %) and 30-degree (10 %) copies, versus 6 % at 2x and 0.2 % at 90 degrees, i.e. the dominant peak sometimes switches to another peak of the histogram."
+    }
+  ],
+  "ablation": [
+    {
+      "removed": "scale_window",
+      "total_correct": 7859,
+      "mean_precision": 0.5367716520023008,
+      "delta_correct_vs_final": -3458,
+      "delta_precision_vs_final": -0.22589939951520943
+    },
+    {
+      "removed": "orient_interp",
+      "total_correct": 10940,
+      "mean_precision": 0.7576480905058617,
+      "delta_correct_vs_final": -377,
+      "delta_precision_vs_final": -0.0050229610116485635
+    },
+    {
+      "removed": "trilinear",
+      "total_correct": 10508,
+      "mean_precision": 0.7335240412375441,
+      "delta_correct_vs_final": -809,
+      "delta_precision_vs_final": -0.029147010279966135
+    },
+    {
+      "removed": "clip",
+      "total_correct": 11296,
+      "mean_precision": 0.756745965987196,
+      "delta_correct_vs_final": -21,
+      "delta_precision_vs_final": -0.005925085530314234
+    },
+    {
+      "removed": "upsample",
+      "total_correct": 4363,
+      "mean_precision": 0.7542277986014757,
+      "delta_correct_vs_final": -6954,
+      "delta_precision_vs_final": -0.008443252916034538
+    },
+    {
+      "removed": "multi_orient",
+      "total_correct": 9534,
+      "mean_precision": 0.7471065187142143,
+      "delta_correct_vs_final": -1783,
+      "delta_precision_vs_final": -0.01556453280329595
+    }
+  ],
+  "tried": {
+    "scale_window": {
+      "improvements": [
+        "scale_window"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 1881,
+          "kp_b": 1073,
+          "matches": 782,
+          "correct": 554,
+          "precision": 0.7084398976982097
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 1881,
+          "kp_b": 616,
+          "matches": 629,
+          "correct": 464,
+          "precision": 0.7376788553259142
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 1881,
+          "kp_b": 308,
+          "matches": 410,
+          "correct": 183,
+          "precision": 0.44634146341463415
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 1881,
+          "kp_b": 2825,
+          "matches": 192,
+          "correct": 106,
+          "precision": 0.5520833333333334
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 1881,
+          "kp_b": 3503,
+          "matches": 837,
+          "correct": 699,
+          "precision": 0.8351254480286738
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 1881,
+          "kp_b": 1107,
+          "matches": 1068,
+          "correct": 987,
+          "precision": 0.9241573033707865
+        }
+      ],
+      "total_correct": 2993,
+      "mean_precision": 0.7006377168619253,
+      "kp_original": 1881
+    },
+    "s3_sampling": {
+      "improvements": [
+        "scale_window",
+        "s3_sampling"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 2466,
+          "kp_b": 1293,
+          "matches": 887,
+          "correct": 595,
+          "precision": 0.6708004509582863
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 2466,
+          "kp_b": 747,
+          "matches": 773,
+          "correct": 492,
+          "precision": 0.6364812419146184
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 2466,
+          "kp_b": 343,
+          "matches": 642,
+          "correct": 196,
+          "precision": 0.3052959501557632
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 2466,
+          "kp_b": 3439,
+          "matches": 197,
+          "correct": 79,
+          "precision": 0.4010152284263959
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 2466,
+          "kp_b": 3209,
+          "matches": 824,
+          "correct": 608,
+          "precision": 0.7378640776699029
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 2466,
+          "kp_b": 1613,
+          "matches": 1531,
+          "correct": 1433,
+          "precision": 0.9359895493141738
+        }
+      ],
+      "total_correct": 3403,
+      "mean_precision": 0.6145744164065234,
+      "kp_original": 2466
+    },
+    "orient_gauss": {
+      "improvements": [
+        "scale_window",
+        "orient_gauss"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 1881,
+          "kp_b": 1073,
+          "matches": 761,
+          "correct": 552,
+          "precision": 0.7253613666228647
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 1881,
+          "kp_b": 616,
+          "matches": 626,
+          "correct": 453,
+          "precision": 0.7236421725239617
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 1881,
+          "kp_b": 308,
+          "matches": 454,
+          "correct": 204,
+          "precision": 0.44933920704845814
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 1881,
+          "kp_b": 2825,
+          "matches": 347,
+          "correct": 193,
+          "precision": 0.5561959654178674
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 1881,
+          "kp_b": 3503,
+          "matches": 897,
+          "correct": 746,
+          "precision": 0.8316610925306578
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 1881,
+          "kp_b": 1107,
+          "matches": 1070,
+          "correct": 989,
+          "precision": 0.9242990654205607
+        }
+      ],
+      "total_correct": 3137,
+      "mean_precision": 0.7017498115940617,
+      "kp_original": 1881
+    },
+    "orient_interp": {
+      "improvements": [
+        "scale_window",
+        "orient_interp"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 1881,
+          "kp_b": 1073,
+          "matches": 779,
+          "correct": 563,
+          "precision": 0.7227214377406932
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 1881,
+          "kp_b": 616,
+          "matches": 644,
+          "correct": 468,
+          "precision": 0.7267080745341615
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 1881,
+          "kp_b": 308,
+          "matches": 395,
+          "correct": 189,
+          "precision": 0.47848101265822784
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 1881,
+          "kp_b": 2825,
+          "matches": 335,
+          "correct": 228,
+          "precision": 0.6805970149253732
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 1881,
+          "kp_b": 3503,
+          "matches": 852,
+          "correct": 704,
+          "precision": 0.8262910798122066
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 1881,
+          "kp_b": 1107,
+          "matches": 1053,
+          "correct": 984,
+          "precision": 0.9344729344729344
+        }
+      ],
+      "total_correct": 3136,
+      "mean_precision": 0.7282119256905993,
+      "kp_original": 1881
+    },
+    "subpixel": {
+      "improvements": [
+        "scale_window",
+        "orient_interp",
+        "subpixel"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 1311,
+          "kp_b": 759,
+          "matches": 553,
+          "correct": 442,
+          "precision": 0.7992766726943942
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 1311,
+          "kp_b": 470,
+          "matches": 422,
+          "correct": 351,
+          "precision": 0.8317535545023697
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 1311,
+          "kp_b": 237,
+          "matches": 335,
+          "correct": 154,
+          "precision": 0.4597014925373134
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 1311,
+          "kp_b": 1673,
+          "matches": 253,
+          "correct": 188,
+          "precision": 0.7430830039525692
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 1311,
+          "kp_b": 2231,
+          "matches": 492,
+          "correct": 447,
+          "precision": 0.9085365853658537
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 1311,
+          "kp_b": 798,
+          "matches": 704,
+          "correct": 651,
+          "precision": 0.9247159090909091
+        }
+      ],
+      "total_correct": 2233,
+      "mean_precision": 0.7778445363572349,
+      "kp_original": 1311
+    },
+    "edge": {
+      "improvements": [
+        "scale_window",
+        "orient_interp",
+        "edge"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 708,
+          "kp_b": 434,
+          "matches": 330,
+          "correct": 252,
+          "precision": 0.7636363636363637
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 708,
+          "kp_b": 297,
+          "matches": 295,
+          "correct": 240,
+          "precision": 0.8135593220338984
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 708,
+          "kp_b": 172,
+          "matches": 162,
+          "correct": 107,
+          "precision": 0.6604938271604939
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 708,
+          "kp_b": 729,
+          "matches": 227,
+          "correct": 175,
+          "precision": 0.7709251101321586
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 708,
+          "kp_b": 704,
+          "matches": 424,
+          "correct": 366,
+          "precision": 0.8632075471698113
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 708,
+          "kp_b": 403,
+          "matches": 390,
+          "correct": 367,
+          "precision": 0.941025641025641
+        }
+      ],
+      "total_correct": 1507,
+      "mean_precision": 0.8021413018597278,
+      "kp_original": 708
+    },
+    "trilinear": {
+      "improvements": [
+        "scale_window",
+        "orient_interp",
+        "trilinear"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 1881,
+          "kp_b": 1073,
+          "matches": 806,
+          "correct": 543,
+          "precision": 0.673697270471464
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 1881,
+          "kp_b": 616,
+          "matches": 650,
+          "correct": 468,
+          "precision": 0.72
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 1881,
+          "kp_b": 308,
+          "matches": 423,
+          "correct": 193,
+          "precision": 0.4562647754137116
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 1881,
+          "kp_b": 2825,
+          "matches": 713,
+          "correct": 559,
+          "precision": 0.7840112201963534
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 1881,
+          "kp_b": 3503,
+          "matches": 919,
+          "correct": 755,
+          "precision": 0.8215451577801959
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 1881,
+          "kp_b": 1107,
+          "matches": 1043,
+          "correct": 982,
+          "precision": 0.9415148609779482
+        }
+      ],
+      "total_correct": 3500,
+      "mean_precision": 0.7328388808066121,
+      "kp_original": 1881
+    },
+    "gauss_weight": {
+      "improvements": [
+        "scale_window",
+        "orient_interp",
+        "trilinear",
+        "gauss_weight"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 1881,
+          "kp_b": 1073,
+          "matches": 809,
+          "correct": 545,
+          "precision": 0.6736711990111248
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 1881,
+          "kp_b": 616,
+          "matches": 652,
+          "correct": 469,
+          "precision": 0.7193251533742331
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 1881,
+          "kp_b": 308,
+          "matches": 449,
+          "correct": 195,
+          "precision": 0.43429844097995546
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 1881,
+          "kp_b": 2825,
+          "matches": 692,
+          "correct": 543,
+          "precision": 0.7846820809248555
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 1881,
+          "kp_b": 3503,
+          "matches": 899,
+          "correct": 743,
+          "precision": 0.8264738598442715
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 1881,
+          "kp_b": 1107,
+          "matches": 1050,
+          "correct": 987,
+          "precision": 0.94
+        }
+      ],
+      "total_correct": 3482,
+      "mean_precision": 0.7297417890224067,
+      "kp_original": 1881
+    },
+    "clip": {
+      "improvements": [
+        "scale_window",
+        "orient_interp",
+        "trilinear",
+        "clip"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 1881,
+          "kp_b": 1073,
+          "matches": 787,
+          "correct": 540,
+          "precision": 0.6861499364675985
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 1881,
+          "kp_b": 616,
+          "matches": 625,
+          "correct": 466,
+          "precision": 0.7456
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 1881,
+          "kp_b": 308,
+          "matches": 431,
+          "correct": 192,
+          "precision": 0.44547563805104406
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 1881,
+          "kp_b": 2825,
+          "matches": 773,
+          "correct": 612,
+          "precision": 0.7917205692108668
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 1881,
+          "kp_b": 3503,
+          "matches": 913,
+          "correct": 749,
+          "precision": 0.8203723986856517
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 1881,
+          "kp_b": 1107,
+          "matches": 1052,
+          "correct": 982,
+          "precision": 0.9334600760456274
+        }
+      ],
+      "total_correct": 3541,
+      "mean_precision": 0.7371297697434648,
+      "kp_original": 1881
+    },
+    "upsample": {
+      "improvements": [
+        "scale_window",
+        "orient_interp",
+        "trilinear",
+        "clip",
+        "upsample"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 6003,
+          "kp_b": 3051,
+          "matches": 1886,
+          "correct": 1364,
+          "precision": 0.7232237539766702
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 6003,
+          "kp_b": 1829,
+          "matches": 1649,
+          "correct": 1121,
+          "precision": 0.679805942995755
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 6003,
+          "kp_b": 1014,
+          "matches": 1246,
+          "correct": 599,
+          "precision": 0.48073836276083465
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 6003,
+          "kp_b": 7759,
+          "matches": 1631,
+          "correct": 1334,
+          "precision": 0.8179031269160024
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 6003,
+          "kp_b": 10049,
+          "matches": 2089,
+          "correct": 1773,
+          "precision": 0.8487314504547631
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 6003,
+          "kp_b": 3561,
+          "matches": 3586,
+          "correct": 3343,
+          "precision": 0.9322364751812604
+        }
+      ],
+      "total_correct": 9534,
+      "mean_precision": 0.7471065187142143,
+      "kp_original": 6003
+    },
+    "multi_orient": {
+      "improvements": [
+        "scale_window",
+        "orient_interp",
+        "trilinear",
+        "clip",
+        "upsample",
+        "multi_orient"
+      ],
+      "per_pair": [
+        {
+          "pair": "down1.5x",
+          "kp_a": 6900,
+          "kp_b": 3626,
+          "matches": 2224,
+          "correct": 1649,
+          "precision": 0.7414568345323741
+        },
+        {
+          "pair": "down2.0x",
+          "kp_a": 6900,
+          "kp_b": 2207,
+          "matches": 1965,
+          "correct": 1367,
+          "precision": 0.6956743002544529
+        },
+        {
+          "pair": "down3.0x",
+          "kp_a": 6900,
+          "kp_b": 1255,
+          "matches": 1412,
+          "correct": 747,
+          "precision": 0.5290368271954674
+        },
+        {
+          "pair": "rot15",
+          "kp_a": 6900,
+          "kp_b": 9002,
+          "matches": 1989,
+          "correct": 1634,
+          "precision": 0.8215183509301156
+        },
+        {
+          "pair": "rot30",
+          "kp_a": 6900,
+          "kp_b": 11310,
+          "matches": 2472,
+          "correct": 2116,
+          "precision": 0.8559870550161812
+        },
+        {
+          "pair": "rot90",
+          "kp_a": 6900,
+          "kp_b": 4041,
+          "matches": 4080,
+          "correct": 3804,
+          "precision": 0.9323529411764706
+        }
+      ],
+      "total_correct": 11317,
+      "mean_precision": 0.7626710515175102,
+      "kp_original": 6900
+    }
+  },
+  "final": [
+    "scale_window",
+    "orient_interp",
+    "trilinear",
+    "clip",
+    "upsample",
+    "multi_orient"
+  ],
+  "rule": {
+    "min_gain_frac": 0.01,
+    "max_precision_drop": 0.02
+  },
+  "overrides": {
+    "orient_gauss": false
+  }
+}

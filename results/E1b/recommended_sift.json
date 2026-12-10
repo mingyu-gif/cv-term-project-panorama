@@ -1,0 +1,14 @@
+{
+  "improvements": [
+    "scale_window",
+    "orient_interp",
+    "trilinear",
+    "clip",
+    "upsample",
+    "multi_orient"
+  ],
+  "frame": "frame_001.jpg",
+  "date": "2026-11-24",
+  "selection": "auto rule / overrides in experiments/e1b.json, see table_steps",
+  "note": "Apply with `python main.py --freeze-descriptor` once you agree with the selection."
+}

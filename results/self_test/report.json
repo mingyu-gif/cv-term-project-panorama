@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-24T13:04:39",
+  "checks": [
+    {
+      "check": "extract_frames.py present and unmodified (md5)",
+      "ok": true,
+      "detail": "md5 c3f326b057ad2bfd8806016d88069594"
+    },
+    {
+      "check": "test_pairs.py present and unmodified (md5)",
+      "ok": true,
+      "detail": "md5 03b748b600a213bd24e48e59a1fb5bb6"
+    },
+    {
+      "check": "python test_pairs.py (provided self-check)",
+      "ok": true,
+      "detail": "self-check downscaled 1.5x :  313 correct of  327 (96%)\nself-check downscaled 2.0x :  335 correct of  349 (96%)\nself-check downscaled 3.0x :  242 correct of  270 (90%)\nself-check rotated 15 deg  :  277 correct of  293 (95%)\nself-check rotated 30 deg  :  281 correct of  304 (92%)\nself-check rotated 90 deg  :  231 correct of  257 (90%)\nA clear majority correct on every line means the transforms are right.\n"
+    },
+    {
+      "check": "python extract_frames.py --help",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline uses OpenCV only for I/O, colour conversion, drawing",
+      "ok": true,
+      "detail": "checked 51 files: OK - only I/O, colour conversion and drawing from OpenCV\n"
+    },
+    {
+      "check": "81 tests",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "test_pairs_output": "self-check downscaled 1.5x :  313 correct of  327 (96%)\nself-check downscaled 2.0x :  335 correct of  349 (96%)\nself-check downscaled 3.0x :  242 correct of  270 (90%)\nself-check rotated 15 deg  :  277 correct of  293 (95%)\nself-check rotated 30 deg  :  281 correct of  304 (92%)\nself-check rotated 90 deg  :  231 correct of  257 (90%)\nA clear majority correct on every line means the transforms are right.\n",
+  "ffmpeg": false,
+  "tests": {
+    "run": 81,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 7.4,
+    "failed": []
+  }
+}

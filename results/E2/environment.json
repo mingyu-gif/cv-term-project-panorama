@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-11-24T12:52:49",
+  "python": "3.12.7",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "numpy": "2.4.2",
+  "opencv": "4.13.0",
+  "matplotlib": "3.10.8",
+  "command": "main.py --all-experiments",
+  "source_hash": "70e4d891f255"
+}

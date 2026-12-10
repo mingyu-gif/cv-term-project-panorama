@@ -1,0 +1,6 @@
+{
+  "_comment": "E5 Warping: forward/inverse x nearest/bilinear; holes counted inside the footprint eroded by hole_margin px.",
+  "hole_margin": 1,
+  "zoom_size": 120,
+  "render_panoramas": true
+}

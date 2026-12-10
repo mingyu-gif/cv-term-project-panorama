@@ -1,0 +1,4 @@
+pair,matches,inliers,inlier_ratio,inliers_sample_model,best_iter,status
+0-1,1248,780,0.625,762,847,ok
+1-2,1088,633,0.5818014705882353,611,263,ok
+2-3,1173,813,0.6930946291560103,821,245,ok

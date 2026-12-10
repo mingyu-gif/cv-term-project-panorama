@@ -1,0 +1,13 @@
+variant,detector,pair,factor,kp_original,kp_copy,matches,correct,precision
+natural,harris,frame 1 vs 1.5x down,1.5,509,385,108,44,0.4074074074074074
+natural,harris,frame 1 vs 2.0x down,2.0,509,323,47,11,0.23404255319148937
+natural,harris,frame 1 vs 3.0x down,3.0,509,211,37,1,0.02702702702702703
+natural,sift,frame 1 vs 1.5x down,1.5,1881,1073,292,30,0.10273972602739725
+natural,sift,frame 1 vs 2.0x down,2.0,1881,616,666,445,0.6681681681681682
+natural,sift,frame 1 vs 3.0x down,3.0,1881,308,257,20,0.07782101167315175
+top509,harris,frame 1 vs 1.5x down,1.5,509,385,108,44,0.4074074074074074
+top509,harris,frame 1 vs 2.0x down,2.0,509,323,47,11,0.23404255319148937
+top509,harris,frame 1 vs 3.0x down,3.0,509,211,37,1,0.02702702702702703
+top509,sift,frame 1 vs 1.5x down,1.5,509,509,93,7,0.07526881720430108
+top509,sift,frame 1 vs 2.0x down,2.0,509,509,215,150,0.6976744186046512
+top509,sift,frame 1 vs 3.0x down,3.0,509,308,81,4,0.04938271604938271

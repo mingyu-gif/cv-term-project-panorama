@@ -1,0 +1,8 @@
+# Runtime (pipeline, experiments, figures). OpenCV is used only for image/video I/O, colour
+# conversion and drawing; every algorithmic step is implemented with NumPy in src/.
+numpy>=1.24
+opencv-python>=4.8
+matplotlib>=3.7
+# Optional: tests also run with the standard library (python main.py --self-test);
+# install pytest only if you prefer `python -m pytest tests`.
+# pytest>=7

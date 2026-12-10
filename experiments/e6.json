@@ -1,0 +1,9 @@
+{
+  "_comment": "E6 Blending band widths. focus_pair: 'middle' or a pair index for the zoomed crops. Metrics are defined in src/blending.py (proxies; check the crops).",
+  "bands": [0, 10, 50, 200, "whole"],
+  "focus_pair": "middle",
+  "crop_size": 160,
+  "strip_halfwidth": 1.5,
+  "ghost_threshold": 0.05,
+  "render_panoramas": true
+}

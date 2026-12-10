@@ -1,0 +1,13 @@
+{
+ "frames_dir": "/home/affctiv/Desktop/mingyu/CV/data/frames/set1_default",
+ "mode": "pairs",
+ "saved": "2026-11-24T12:31:48",
+ "coordinates": "pixels of the extracted frames (x right, y down, pixel centres at integers)",
+ "format": "{'i-j': [[x, y, x2, y2], ...]}: (x, y) in frame i, (x2, y2) in frame j",
+ "points_per_pair": {
+  "0-1": 5,
+  "1-2": 5,
+  "2-3": 5
+ },
+ "tool": "tools/annotate_checkpoints.py"
+}

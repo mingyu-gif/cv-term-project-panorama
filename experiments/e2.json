@@ -1,0 +1,7 @@
+{
+  "_comment": "E2 Ratio test. N_needed = ceil(log(1-p)/log(1-w^4)) from the estimated inlier ratio w; empirical best_iter is measured over 'seeds' runs of 'estimation_iterations' iterations.",
+  "ratios": ["off", 0.6, 0.75, 0.9],
+  "p": [0.99, 0.999],
+  "estimation_iterations": 2000,
+  "seeds": 10
+}

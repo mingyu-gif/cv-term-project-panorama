@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-24T12:54:37",
+  "workspace": "/home/affctiv/Desktop/mingyu/CV",
+  "synthetic": false,
+  "results": [
+    {
+      "experiment": "e1a",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 0.7967777252197266
+    },
+    {
+      "experiment": "e1b",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 8.346484422683716
+    },
+    {
+      "experiment": "e2",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 33.06925821304321
+    },
+    {
+      "experiment": "e3",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 3.7643625736236572
+    },
+    {
+      "experiment": "e4",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 3.567207098007202
+    },
+    {
+      "experiment": "e5",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 8.215869665145874
+    },
+    {
+      "experiment": "e6",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 11.454521656036377
+    },
+    {
+      "experiment": "e7",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 34.2913122177124
+    },
+    {
+      "experiment": "e8",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 9.7345290184021
+    },
+    {
+      "experiment": "e9",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 1.3033108711242676
+    },
+    {
+      "experiment": "baseline",
+      "status": "complete",
+      "reasons": [],
+      "todo": [],
+      "seconds": 3.1255877017974854
+    }
+  ]
+}

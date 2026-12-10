@@ -1,0 +1,13 @@
+version,pair,kp_a,kp_b,matches,correct,precision
+baseline,down1.5x,1881,1073,292,30,0.10273972602739725
+baseline,down2.0x,1881,616,666,445,0.6681681681681682
+baseline,down3.0x,1881,308,257,20,0.07782101167315175
+baseline,rot15,1881,2825,208,72,0.34615384615384615
+baseline,rot30,1881,3503,816,653,0.8002450980392157
+baseline,rot90,1881,1107,1113,1032,0.9272237196765498
+scale_window+orient_interp+trilinear+clip+upsample+multi_orient,down1.5x,6900,3626,2224,1649,0.7414568345323741
+scale_window+orient_interp+trilinear+clip+upsample+multi_orient,down2.0x,6900,2207,1965,1367,0.6956743002544529
+scale_window+orient_interp+trilinear+clip+upsample+multi_orient,down3.0x,6900,1255,1412,747,0.5290368271954674
+scale_window+orient_interp+trilinear+clip+upsample+multi_orient,rot15,6900,9002,1989,1634,0.8215183509301156
+scale_window+orient_interp+trilinear+clip+upsample+multi_orient,rot30,6900,11310,2472,2116,0.8559870550161812
+scale_window+orient_interp+trilinear+clip+upsample+multi_orient,rot90,6900,4041,4080,3804,0.9323529411764706

@@ -1,0 +1,78 @@
+{
+  "frames_dir": "/home/affctiv/Desktop/mingyu/CV/data/frames/set1_default",
+  "n_frames": 4,
+  "placed_frames": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "reference": 1,
+  "canvas": {
+    "width": 6904,
+    "height": 2720,
+    "clipped": false,
+    "unbounded": false,
+    "full_bounds": {
+      "xmin": -1067.0,
+      "xmax": 5836.0,
+      "ymin": -878.0,
+      "ymax": 1841.0,
+      "width": 6904.0,
+      "height": 2720.0
+    }
+  },
+  "warping": {
+    "method": "inverse",
+    "interp": "bilinear"
+  },
+  "blending": {
+    "band": 50
+  },
+  "time_warp_s": 0.8618819713592529,
+  "time_blend_s": 0.4147677421569824,
+  "pairs": [
+    {
+      "pair": "0-1",
+      "matches": 1248,
+      "inliers": 780,
+      "inlier_ratio": 0.625,
+      "inliers_sample_model": 762,
+      "best_iter": 847,
+      "degenerate_samples": 40,
+      "status": "ok"
+    },
+    {
+      "pair": "1-2",
+      "matches": 1088,
+      "inliers": 633,
+      "inlier_ratio": 0.5818014705882353,
+      "inliers_sample_model": 611,
+      "best_iter": 263,
+      "degenerate_samples": 28,
+      "status": "ok"
+    },
+    {
+      "pair": "2-3",
+      "matches": 1173,
+      "inliers": 813,
+      "inlier_ratio": 0.6930946291560103,
+      "inliers_sample_model": 821,
+      "best_iter": 245,
+      "degenerate_samples": 37,
+      "status": "ok"
+    }
+  ],
+  "output_check": {
+    "shape": [
+      2720,
+      6904,
+      3
+    ],
+    "dtype": "float32",
+    "finite": true,
+    "min": 0.0,
+    "max": 1.0000001192092896,
+    "coverage": 0.4918420587383273
+  }
+}

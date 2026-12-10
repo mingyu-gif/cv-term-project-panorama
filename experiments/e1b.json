@@ -1,0 +1,29 @@
+{
+  "_comment": "E1b Improving SIFT. Candidates are tried one at a time in this order. 'keep' forces a decision per candidate (true/false) and overrides auto_rule. observed_failure: the failure observed in the baseline run of 2026-11-24 (results/E1b: table_per_pair, table_diagnostics) that motivated trying each candidate; entries marked 'hypothesis' were not measured directly. Sources: src/sift_variants.py.",
+  "frame": "middle",
+  "factors": [1.5, 2.0, 3.0],
+  "angles": [15, 30, 90],
+  "ratio": 0.75,
+  "tol": 2.0,
+  "candidates": ["scale_window", "s3_sampling", "orient_gauss", "orient_interp", "subpixel", "edge", "trilinear", "gauss_weight", "clip", "upsample", "multi_orient"],
+  "auto_rule": {"min_gain_frac": 0.01, "max_precision_drop": 0.02},
+  "keep": {
+    "orient_gauss": false
+  },
+  "_keep_reason": {
+    "orient_gauss": "Kept by the auto rule in the first run (+144 correct), but the ablation of that run showed that removing it from the final version raised correct matches by 273 at the same precision (11023 -> 11296, 0.754 -> 0.757), so it does not help in combination with the other improvements."
+  },
+  "observed_failure": {
+    "scale_window": "Baseline on the downscaled copies: 2x (exactly one octave) gave 445 correct / precision 0.67, but 1.5x gave 30 / 0.10 and 3x gave 20 / 0.08. Key-point locations were still found (repeatability 0.68 at 1.5x, 0.73 at 3x), so the failure is in the descriptor: the 16x16 window is fixed per octave and covers a different image area when the scale change is not a power of two.",
+    "s3_sampling": "Same scale-change failure as above (1.5x and 3x); hypothesis: the lecture's sqrt(2) scale sampling quantises the key-point scale too coarsely.",
+    "orient_gauss": "Baseline on the 15-degree copy: precision 0.35 versus 0.80 at 30 degrees, and 11 % of the repeated key-points had an orientation error above 10 degrees; hypothesis: the corners of the square 16x16 window enter and leave the region under rotation and change the histogram peak.",
+    "orient_interp": "Baseline on the 15-degree copy: the median orientation error of repeated key-points was exactly 5.0 degrees (half of a 10-degree bin), while it was ~0 at 30 and 90 degrees (multiples of 10); precision 0.35 at 15 degrees versus 0.80 at 30 and 0.93 at 90.",
+    "subpixel": "Hypothesis (not measured directly): baseline positions are integers in the octave grid, so at coarse octaves a position error of up to 2^o input pixels can exceed the 2-px tolerance of test_pairs.correct_matches.",
+    "edge": "Hypothesis: the classroom has many long straight edges (desk and blind edges); key-points on them are poorly localised along the edge and look alike, which may produce ambiguous matches.",
+    "trilinear": "Same descriptor failure as for scale_window (key-points found at the right place but matched wrongly: 1.5x repeatability 0.68 vs precision 0.10); hypothesis: hard binning makes the descriptor jump when a gradient sample moves slightly across a cell or orientation-bin boundary.",
+    "gauss_weight": "Hypothesis: samples far from the window centre are the most affected by small mis-registration; tried to see whether down-weighting them helps.",
+    "clip": "No illumination failure was observed (the copies come from the same frame, so lighting is identical); tried to check that it does not hurt.",
+    "upsample": "Few key-points survive strong downscaling: 1881 key-points in the original frame but only 308 in the 3x copy (1073 in the 1.5x copy), which limits the number of possible correct matches.",
+    "multi_orient": "Baseline: 10-13 % of repeated key-points had an orientation error above 10 degrees on the 1.5x (13 %), 3x (13 %), 15-degree (11 %) and 30-degree (10 %) copies, versus 6 % at 2x and 0.2 % at 90 degrees, i.e. the dominant peak sometimes switches to another peak of the histogram."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "set": 1,
+  "overall": "ok",
+  "items": [
+    {
+      "check": "orientation",
+      "value": "3840x2160",
+      "criterion": "landscape (width > height)",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "check": "resolution",
+      "value": "3840x2160",
+      "criterion": "1080p or higher (long side >= 1900 px)",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "check": "frame rate",
+      "value": 30.0,
+      "criterion": "30 fps (29-31)",
+      "status": "ok",
+      "note": "E7 intervals assume 30 fps"
+    },
+    {
+      "check": "sweep (estimate)",
+      "value": 78.0,
+      "criterion": "60-80 deg (Section 2.1)",
+      "status": "ok",
+      "note": "estimated with an assumed HFOV of 70.0 deg; extract_frames.py only warns outside 40-90 deg"
+    },
+    {
+      "check": "pan speed p90 (estimate)",
+      "value": 7.71,
+      "criterion": "< 10 deg/s",
+      "status": "ok",
+      "note": "median 6.2, max 9.06"
+    },
+    {
+      "check": "frames kept",
+      "value": 25,
+      "criterion": ">= 3",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "check": "sharp frames",
+      "value": "369/369",
+      "criterion": ">= 60 % of the median sharpness test",
+      "status": "ok",
+      "note": ""
+    }
+  ],
+  "manual_checklist": [
+    "Main (1x) lens, no zoom change and no lens switch during the clip (otherwise re-shoot)",
+    "Landscape orientation, 4K or 1080p, 30 fps",
+    "Exposure and focus locked before recording (AE/AF lock)",
+    "Set 1: standing in one place, rotating slowly (< 10 deg/s) in one direction over 60-80 deg",
+    "Set 2: same scene, walking 2-3 m sideways with an object within 1 m in view",
+    "Not the phone's built-in panorama mode",
+    "Record: phone model, resolution, frame rate, whether video stabilisation was on"
+  ],
+  "note": "Angles and speeds are estimates from summary.json; they do not prove that Section 2.1 was met.",
+  "frames_dir": "/home/affctiv/Desktop/mingyu/CV/data/frames/set1_every15"
+}
