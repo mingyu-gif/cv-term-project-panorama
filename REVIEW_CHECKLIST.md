@@ -11,7 +11,7 @@
 python main.py --self-test        # 제공 파일 무결성 + test_pairs self-check + 금지 API 검사 + 단위·통합 테스트
 python main.py --status           # 영상·프레임·check point·예측·실험 결과 준비 상태
 python main.py --all-experiments  # E1a–E9 + 최종 파노라마 재실행 (약 3분, 결과는 results/)
-python tools/build_report.py      # report/report.md → report/report.pdf (쪽수 출력)
+python tools/build_report.py      # report/report.md → report/report_CV.pdf (쪽수 출력)
 ```
 
 최근 확인 결과: [results/self_test/report.md](results/self_test/report.md)
@@ -258,7 +258,7 @@ python tools/build_report.py      # report/report.md → report/report.pdf (쪽�
 - [ ] **⚠️** · PDF 3쪽, §3 Final report
   > "Final report (PDF, up to 10 pages): capture settings, pipeline overview, experiments, result analysis, a dated log of what failed and what you changed, and a record of your AI use"
   - 구현: [보고서 원본 report.md](report/report.md) · [PDF 변환 tools/build_report.py](tools/build_report.py)
-  - 결과·근거: [report.pdf (8쪽)](report/report.pdf) · [촬영 설정](report/report.md#L10) · [파이프라인 개요](report/report.md#L20) · [실험](report/report.md#L36) · [결과 분석](report/report.md#L195) · [날짜별 실패·수정](report/report.md#L207) · [AI 사용 기록](report/report.md#L219) · [참고문헌](report/report.md#L225)
+  - 결과·근거: [report_CV.pdf (8쪽)](report/report_CV.pdf) · [촬영 설정](report/report.md#L10) · [파이프라인 개요](report/report.md#L20) · [실험](report/report.md#L36) · [결과 분석](report/report.md#L195) · [날짜별 실패·수정](report/report.md#L207) · [AI 사용 기록](report/report.md#L219) · [참고문헌](report/report.md#L225)
   - 확인 방법: `python tools/build_report.py` → 쪽수 출력
   - 메모: 첫 줄에 이름·학번·저장소 링크 기입: [보고서 첫 줄](report/report.md#L3)
 

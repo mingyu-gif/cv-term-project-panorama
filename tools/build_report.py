@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build report/report.pdf from report/report.md (pandoc -> HTML -> headless Chrome print).
+"""Build report/report_CV.pdf from report/report.md (pandoc -> HTML -> headless Chrome print).
 
-    python tools/build_report.py [--md report/report.md] [--out report/report.pdf]
+    python tools/build_report.py [--md report/report.md] [--out report/report_CV.pdf]
     python tools/build_report.py --docx        # editable Word file report/report.docx
 
 Figures are referenced from the Markdown with paths relative to the report folder and embedded in the
@@ -74,13 +74,13 @@ def build_docx(md, out):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--md", default=str(ROOT / "report" / "report.md"))
-    ap.add_argument("--out", default=None, help="default: report/report.pdf (or .docx with --docx)")
+    ap.add_argument("--out", default=None, help="default: report/report_CV.pdf for report.md, else <md>.pdf (or .docx with --docx)")
     ap.add_argument("--docx", action="store_true", help="write an editable Word file instead of a PDF")
     a = ap.parse_args(argv)
     md = Path(a.md)
     if a.docx:
         return build_docx(md, Path(a.out) if a.out else md.with_suffix(".docx"))
-    out = Path(a.out) if a.out else md.with_suffix(".pdf")
+    out = Path(a.out) if a.out else (md.parent / "report_CV.pdf" if md.name == "report.md" else md.with_suffix(".pdf"))
     for tool in ("pandoc",):
         if shutil.which(tool) is None:
             sys.exit(f"{tool} not found")

@@ -97,7 +97,7 @@ python main.py --e1b                             # experiments/e1b.json 에 관�
 python main.py --freeze-descriptor               # E1b 결과의 SIFT 버전을 E2–E9 기본값으로 고정
 python main.py --e2   # ... --e3 --e4 --e5 --e6 --e7 --e8 --e9
 python main.py --baseline                        # 최종 Set 1 파노라마
-python tools/build_report.py                     # report/report.md -> report/report.pdf (쪽수 표시)
+python tools/build_report.py                     # report/report.md -> report/report_CV.pdf (쪽수 표시)
 # 또는 한 번에 (예측 미작성 시 중단, 강제 실행은 --force):
 python main.py --all-experiments                 # E1a → … → E9 → baseline
 ```

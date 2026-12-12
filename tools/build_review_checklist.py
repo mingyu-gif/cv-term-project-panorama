@@ -53,7 +53,7 @@ def build():
     pages = "?"
     try:
         import subprocess
-        info = subprocess.run(["pdfinfo", str(ROOT / "report" / "report.pdf")], capture_output=True, text=True).stdout
+        info = subprocess.run(["pdfinfo", str(ROOT / "report" / "report_CV.pdf")], capture_output=True, text=True).stdout
         pages = next(l.split()[-1] for l in info.splitlines() if l.startswith("Pages:"))
     except Exception:
         pass
@@ -71,7 +71,7 @@ def build():
     w("python main.py --self-test        # 제공 파일 무결성 + test_pairs self-check + 금지 API 검사 + 단위·통합 테스트")
     w("python main.py --status           # 영상·프레임·check point·예측·실험 결과 준비 상태")
     w("python main.py --all-experiments  # E1a–E9 + 최종 파노라마 재실행 (약 3분, 결과는 results/)")
-    w("python tools/build_report.py      # report/report.md → report/report.pdf (쪽수 출력)")
+    w("python tools/build_report.py      # report/report.md → report/report_CV.pdf (쪽수 출력)")
     w("```")
     w("")
     w("최근 확인 결과: " + F("results/self_test/report.md", "results/self_test/report.md"))
@@ -256,7 +256,7 @@ def build():
          '"Final report (PDF, up to 10 pages): capture settings, pipeline overview, experiments, result analysis, a dated log of what failed and what you changed, and a record of your AI use"',
          "⚠️",
          impl=[F("보고서 원본 report.md", RP), F("PDF 변환 tools/build_report.py", "tools/build_report.py")],
-         evidence=[F(f"report.pdf ({pages}쪽)", "report/report.pdf"), L("촬영 설정", RP, "## 1. 촬영"), L("파이프라인 개요", RP, "## 2. 방법"), L("실험", RP, "## 3. 실험"),
+         evidence=[F(f"report_CV.pdf ({pages}쪽)", "report/report_CV.pdf"), L("촬영 설정", RP, "## 1. 촬영"), L("파이프라인 개요", RP, "## 2. 방법"), L("실험", RP, "## 3. 실험"),
                    L("결과 분석", RP, "## 4. 분석"), L("날짜별 실패·수정", RP, "## 5. 날짜별 실패와 수정"), L("AI 사용 기록", RP, "## 6. 생성형 AI 사용 기록"), L("참고문헌", RP, "## 참고문헌")],
          check="`python tools/build_report.py` → 쪽수 출력",
          note="첫 줄에 이름·학번·저장소 링크 기입: " + L("보고서 첫 줄", RP, "github.com/mingyu-gif"))
