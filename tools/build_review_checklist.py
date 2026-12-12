@@ -283,7 +283,7 @@ def build():
     item("4-b", "생성형 AI 사용 기록: 물은 것, 유지·변경과 이유, 본인이 찾은 AI 오류 ≥ 1", 3, "§4 둘째",
          '"Use of generative AI tools (ChatGPT, Claude, etc.) is permitted, but it must be documented in the report: what you asked, what you kept or changed and why, and at least one error you found in the AI\'s output."',
          "⚠️",
-         evidence=[L("보고서 §6", RP, "## 6. 생성형 AI 사용 기록"), F("logs/ai_usage.md", "logs/ai_usage.md"), L("본인이 찾은 AI 오류 표", "logs/ai_usage.md", "## 3. 본인이 찾은 AI 출력의 오류"), F("AI에게 준 작업 지시서", "CLAUDE_CV_PROJECT_IMPLEMENTATION_BRIEF.md")],
+         evidence=[L("보고서 §6", RP, "## 6. 생성형 AI 사용 기록"), F("logs/ai_usage.md", "logs/ai_usage.md"), L("본인이 찾은 AI 오류 표", "logs/ai_usage.md", "## 3. 본인이 찾은 AI 출력의 오류")],
          note="오류 2건은 본인이 실제로 발견한 것(점 이동량 안내 오류, 주석 도구 단축키 충돌). 표현과 범위를 본인이 확인")
     item("4-c", "기종과 촬영 설정(해상도, 흔들림 보정) 기록", 3, "§4 셋째",
          '"Record your phone model and its capture settings (resolution, and whether video stabilization was on) in the final report."', "✅",

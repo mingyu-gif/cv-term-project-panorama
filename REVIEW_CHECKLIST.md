@@ -289,7 +289,7 @@ python tools/build_report.py      # report/report.md → report/report_CV.pdf (�
 ### 4-b. 생성형 AI 사용 기록: 물은 것, 유지·변경과 이유, 본인이 찾은 AI 오류 ≥ 1
 - [ ] **⚠️** · PDF 3쪽, §4 둘째
   > "Use of generative AI tools (ChatGPT, Claude, etc.) is permitted, but it must be documented in the report: what you asked, what you kept or changed and why, and at least one error you found in the AI's output."
-  - 결과·근거: [보고서 §6](report/report.md#L219) · [logs/ai_usage.md](logs/ai_usage.md) · [본인이 찾은 AI 오류 표](logs/ai_usage.md#L36) · [AI에게 준 작업 지시서](CLAUDE_CV_PROJECT_IMPLEMENTATION_BRIEF.md)
+  - 결과·근거: [보고서 §6](report/report.md#L219) · [logs/ai_usage.md](logs/ai_usage.md) · [본인이 찾은 AI 오류 표](logs/ai_usage.md#L36)
   - 메모: 오류 2건은 본인이 실제로 발견한 것(점 이동량 안내 오류, 주석 도구 단축키 충돌). 표현과 범위를 본인이 확인
 
 ### 4-c. 기종과 촬영 설정(해상도, 흔들림 보정) 기록
