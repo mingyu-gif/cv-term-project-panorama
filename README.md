@@ -8,7 +8,6 @@ blending을 **모두 NumPy로 직접 구현**했다. OpenCV는 과제가 허용�
 > 기준: `Computer Vision - Term Project(1).pdf`. baseline 구현은 강의노트(6강 Feature Descriptors, 7강 Panorama)를
 > 따르며, 슬라이드별 대조표와 강의 범위 밖 요소 목록, 지표 정의는 [ASSUMPTIONS.md](ASSUMPTIONS.md)에 있다.
 > 제공 파일 `extract_frames.py`, `test_pairs.py`는 **수정하지 않고** 그대로 호출/import한다(md5는 `--self-test`가 확인).
-> 과제 요구사항별 구현·결과 위치와 검토 체크리스트: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md)
 
 ---
 
