@@ -149,7 +149,6 @@ python main.py --all-experiments                 # E1a → … → E9 → baseli
 
 ```
 CV/
-├─ Computer Vision - Term Project(1).pdf, extract_frames.py, test_pairs.py   (제공, 수정 금지)
 ├─ main.py  README.md  requirements.txt  ASSUMPTIONS.md
 ├─ config/pipeline.json            파이프라인 기본값 (E1b 후 --freeze-descriptor로 SIFT 버전 고정)
 ├─ experiments/*.json              실험별 설정 (seed, 조건, E1b 관찰 기록)
@@ -161,8 +160,7 @@ CV/
 ├─ data/frames/<set>/              extract_frames.py 출력 (frame_*.jpg, summary.json, manifest.csv)
 ├─ data/checkpoints/*.json         수동 check point (사용자)
 ├─ results/<E…>/                   실험 결과
-├─ logs/                           predictions.md, development_log.md, ai_usage.md, capture_record.md
-└─ report/REPORT_TEMPLATE.md       10쪽 이하 보고서 목차·자리표시자
+├─ logs/                           predictions.md, development_log.md, capture_record.md
 ```
 
 ## 8. 최종 제출 체크리스트 (과제 3·4절)
