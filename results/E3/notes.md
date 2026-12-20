@@ -54,8 +54,5 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (from logs/predictions.md)
-  - _(to be written by the student)_
 - Why does refitting on all inliers change the error (or not)?
-  - _(to be written by the student)_
 - What does normalisation do to the DLT matrix (see cond_AtA) and to the 4-point vs refit models?
-  - _(to be written by the student)_
