@@ -156,9 +156,9 @@ CV/
 ├─ tools/                          annotate_checkpoints, check_capture, check_forbidden_api,
 │                                  make_synthetic_workspace, verify_synthetic_ground_truth
 ├─ tests/                          단위·통합 테스트 (tests/crosscheck/ = OpenCV와의 교차 검증 전용)
-├─ data/videos/{set1,set2}/        원본 영상 (사용자)
+├─ data/videos/{set1,set2}/        원본 영상
 ├─ data/frames/<set>/              extract_frames.py 출력 (frame_*.jpg, summary.json, manifest.csv)
-├─ data/checkpoints/*.json         수동 check point (사용자)
+├─ data/checkpoints/*.json         수동 check point 
 ├─ results/<E…>/                   실험 결과
 ├─ logs/                           predictions.md, development_log.md, capture_record.md
 ```
