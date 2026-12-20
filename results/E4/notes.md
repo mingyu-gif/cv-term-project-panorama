@@ -40,8 +40,5 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (from logs/predictions.md)
-  - _(to be written by the student)_
 - Why does the spread shrink (or not) with more iterations?
-  - _(to be written by the student)_
 - What does a larger tau buy and cost? Compare own-tau inliers with inliers at the common tau.
-  - _(to be written by the student)_
