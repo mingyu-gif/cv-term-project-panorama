@@ -47,8 +47,5 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (from logs/predictions.md)
-  - _(to be written by the student)_
 - Where do holes appear (which frames, which part of a frame) and why there?
-  - _(to be written by the student)_
 - Why does inverse warping not produce holes, and what does bilinear add over nearest?
-  - _(to be written by the student)_
