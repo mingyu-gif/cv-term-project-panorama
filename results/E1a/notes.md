@@ -56,10 +56,6 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (copied from logs/predictions.md, written before running)
-  - _(to be written by the student)_
 - Why does the fixed-scale Harris detector behave as it does on the downscaled copies?
-  - _(to be written by the student)_
 - How do the adjacent-frame results compare with the copies, and how reliable is the check-point reference (LOO error)?
-  - _(to be written by the student)_
 - Does equalising the key-point budget change the conclusion?
-  - _(to be written by the student)_
