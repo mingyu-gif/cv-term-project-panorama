@@ -36,8 +36,5 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (from logs/predictions.md)
-  - _(to be written by the student)_
 - Why does the stretch grow toward the far end with the first frame as reference?
-  - _(to be written by the student)_
 - What limits a planar panorama of a 60-80 degree sweep?
-  - _(to be written by the student)_
