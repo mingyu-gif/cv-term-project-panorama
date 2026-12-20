@@ -87,7 +87,7 @@ python main.py --validate-checkpoints --frames set1_default   # 검사 + 확인�
 python main.py --validate-checkpoints --frames set1_every60
 python main.py --annotate --frames set2_default --mode nearfar   # (선택) E9 근거리/원거리 점
 
-# 3) 예측 작성: logs/predictions.md 의 각 실험 칸 (TODO-PREDICTION 표시 삭제) — 실험 실행 전에!
+# 3) 예측 작성: logs/predictions.md 의 각 실험 칸 
 python main.py --status                          # 영상/프레임/check point/예측/결과 준비 상태
 
 # 4) 실험 (하나씩 또는 전부)
