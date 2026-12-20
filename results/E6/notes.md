@@ -48,8 +48,5 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (from logs/predictions.md)
-  - _(to be written by the student)_
 - What do the zoomed crops show for each band (seam, double edges)?
-  - _(to be written by the student)_
 - How do misalignment and exposure differences explain the trade-off?
-  - _(to be written by the student)_
