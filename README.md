@@ -127,8 +127,8 @@ python main.py --all-experiments                 # E1a → … → E9 → baseli
 | `--baseline` | 최종 파노라마 + pairwise/chained H | set1_default | `results/baseline/` |
 
 모든 실험 폴더에 자동 저장: `config_used.json`(설정·seed), `environment.json`(버전·명령·소스 해시),
-`table_*.md/.csv`(표), `fig_*.png`(그림), `raw_*`(원본 수치), `notes.md`(측정 요약 + 사용자가 쓸 해석 칸),
-`status.json`(`complete` / `partial` / `missing_data` / `error`와 필요한 사용자 작업).
+`table_*.md/.csv`(표), `fig_*.png`(그림), `raw_*`(원본 수치), `notes.md`(측정 요약)
+`status.json`(`complete` / `partial` / `missing_data` / `error`).
 수동 데이터가 없으면 해당 측정은 `requires_manual_annotation`으로 남고 숫자를 만들지 않는다.
 실험별 설정은 `experiments/<이름>.json`, 파이프라인 기본값은 `config/pipeline.json`.
 
