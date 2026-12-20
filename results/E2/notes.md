@@ -44,8 +44,5 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (from logs/predictions.md)
-  - _(to be written by the student)_
 - How does the ratio threshold trade the number of matches against their inlier ratio?
-  - _(to be written by the student)_
 - How do the theoretical and empirical iteration counts compare, and why?
-  - _(to be written by the student)_
