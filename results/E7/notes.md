@@ -157,8 +157,5 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (from logs/predictions.md)
-  - _(to be written by the student)_
 - How do overlap (interval) and the number of chained homographies trade off?
-  - _(to be written by the student)_
 - How large is the reference chain's own uncertainty compared with the measured differences?
-  - _(to be written by the student)_
