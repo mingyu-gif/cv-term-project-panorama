@@ -26,10 +26,6 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Prediction (from logs/predictions.md)
-  - _(to be written by the student)_
 - Where in the image do the single-homography inliers lie, and where do the outliers lie?
-  - _(to be written by the student)_
 - Which assumption of the homography model does Set 2 violate (plane / pure rotation)?
-  - _(to be written by the student)_
 - What does the 50/50 overlay show around the near object?
-  - _(to be written by the student)_
