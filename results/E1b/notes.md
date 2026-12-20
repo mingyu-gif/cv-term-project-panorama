@@ -85,12 +85,8 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - For each kept improvement: the failure you OBSERVED in the baseline (diagnostics, figures) that motivated it
-  - _(to be written by the student)_
 - Check each citation against the paper (sift_variants.py lists the sources)
-  - _(to be written by the student)_
 - Which improvements did not help, and why?
-  - _(to be written by the student)_
 - Final descriptor chosen for E2-E9 (then run `python main.py --freeze-descriptor`)
-  - _(to be written by the student)_
 
 Sources: see src/sift_variants.py. 'observed_failure' entries come only from experiments/e1b.json.
