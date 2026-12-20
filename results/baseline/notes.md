@@ -21,4 +21,3 @@
 ## Interpretation (write this yourself; keep measurement and inference separate)
 
 - Is the planar panorama satisfactory? Where are the visible defects?
-  - _(to be written by the student)_
